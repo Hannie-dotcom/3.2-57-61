@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shinkanzen Master N2 Dokkai - Phần 3.2 Trường văn (Luyện tập 57–61)</title>
+  <style>
+    :root {
+      --pink-dark: #c95679;
+      --pink-mid: #e28da7;
+      --pink-soft: #fff0f4;
+      --pink-border: #f3cdd9;
+      --text-main: #2f2327;
+      --text-sub: #7a5f68;
+      --ok-bg: #e8f8ee;
+      --ok-border: #2f9e5b;
+      --ok-text: #1c5c36;
+      --err-bg: #fdeaea;
+      --err-border: #d94848;
+      --err-text: #7d2323;
+      --reading-size: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+      min-height: 100vh;
+      color: var(--text-main);
+      padding: 20px;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(255, 228, 236, 0.95) 0%, transparent 45%),
+        radial-gradient(circle at 88% 82%, rgba(248, 187, 208, 0.85) 0%, transparent 45%),
+        linear-gradient(135deg, #fde2e9 0%, #f8d4e0 50%, #f5e1ea 100%);
+      overflow-x: hidden;
+    }
+
+    .petal {
+      position: fixed;
+      top: -30px;
+      background: linear-gradient(135deg, #ffc2d4 0%, #ff9ebb 100%);
+      border-radius: 150% 0 150% 0;
+      opacity: 0.65;
+      pointer-events: none;
+      z-index: 0;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-20px) rotate(0deg) translateX(0); opacity: 0.75; }
+      100% { transform: translateY(105vh) rotate(360deg) translateX(55px); opacity: 0.15; }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 980px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.97);
+      border-radius: 26px;
+      padding: 26px 30px 30px;
+      box-shadow: 0 20px 50px rgba(201, 86, 121, 0.2);
+      backdrop-filter: blur(8px);
+    }
+
+    .top-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1.5px solid #f4d5df;
+      margin-bottom: 18px;
+    }
+
+    .brand-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--pink-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-sub {
+      font-size: 13px;
+      color: var(--text-sub);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tool-btn {
+      border: 1.5px solid var(--pink-border);
+      background: var(--pink-soft);
+      color: var(--pink-dark);
+      font-weight: 700;
+      font-size: 14px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .tool-btn:hover { background: #ffe2ea; }
+
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 680px) {
+      .nav-tabs { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .tab-btn {
+      border: none;
+      border-radius: 14px;
+      padding: 11px 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--pink-soft);
+      color: var(--pink-dark);
+      transition: all 0.2s;
+    }
+    .tab-btn.active {
+      background: var(--pink-dark);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(201, 86, 121, 0.28);
+    }
+    .tab-btn:hover:not(.active) { background: #ffe2ea; }
+
+    .passage-card {
+      background: #fff9fb;
+      border: 1.5px solid var(--pink-border);
+      border-left: 6px solid var(--pink-dark);
+      border-radius: 18px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+    }
+
+    .passage-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--pink-dark);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .source-text {
+      font-size: 13px;
+      color: var(--text-sub);
+      font-style: italic;
+    }
+
+    .paragraph-block {
+      margin-bottom: 14px;
+    }
+    .paragraph-block:last-child { margin-bottom: 0; }
+
+    .jp-text {
+      font-size: var(--reading-size);
+      line-height: 1.9;
+      color: #24191c;
+      text-indent: 1em;
+    }
+    .jp-text u {
+      text-decoration: none;
+      border-bottom: 2.5px solid var(--pink-dark);
+      padding-bottom: 1px;
+      font-weight: 700;
+      color: #b0305a;
+    }
+
+    .vi-trans {
+      display: none;
+      margin-top: 8px;
+      padding: 10px 14px;
+      background: #fff0f4;
+      border-radius: 10px;
+      font-size: calc(var(--reading-size) - 2.5px);
+      line-height: 1.6;
+      color: #5d3e48;
+      border-left: 3px solid var(--pink-mid);
+    }
+    .vi-trans.show { display: block; animation: fadeIn 0.25s ease; }
+
+    .notes-box {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px dashed #e7bdcc;
+      font-size: 13.5px;
+      color: var(--text-sub);
+      line-height: 1.6;
+    }
+
+    .question-card {
+      background: #fff;
+      border: 1.5px solid #f0d7e0;
+      border-radius: 18px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+    }
+
+    .q-title {
+      font-size: calc(var(--reading-size) - 1px);
+      font-weight: 800;
+      color: var(--pink-dark);
+      margin-bottom: 4px;
+    }
+
+    .q-vi {
+      font-size: 14px;
+      color: var(--text-sub);
+      margin-bottom: 12px;
+      display: none;
+    }
+    .q-vi.show { display: block; }
+
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .opt-btn {
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #ebd0da;
+      background: #fff;
+      font-size: calc(var(--reading-size) - 2px);
+      line-height: 1.5;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.18s;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .opt-num {
+      font-weight: 800;
+      color: var(--pink-dark);
+      min-width: 22px;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--pink-dark);
+      background: #fff6f9;
+      transform: translateY(-1px);
+    }
+    .opt-btn.correct {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+      font-weight: 700;
+    }
+    .opt-btn.correct .opt-num { color: var(--ok-text); }
+    .opt-btn.wrong {
+      background: var(--err-bg);
+      border-color: var(--err-border);
+      color: var(--err-text);
+    }
+    .opt-btn.wrong .opt-num { color: var(--err-text); }
+
+    .q-exp-box {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 14px;
+      background: #fff9fb;
+      border-left: 3px solid var(--pink-dark);
+      border-radius: 8px;
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: #4b363d;
+    }
+    .q-exp-box.show { display: block; animation: fadeIn 0.25s ease; }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    .toggle-btn {
+      flex: 1;
+      min-width: 170px;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--pink-soft);
+      color: var(--pink-dark);
+      border: 1.5px solid var(--pink-border);
+      transition: all 0.18s;
+    }
+    .toggle-btn.active {
+      background: var(--pink-dark);
+      color: #fff;
+      border-color: var(--pink-dark);
+    }
+    .toggle-btn:hover:not(.active) { background: #ffe2ea; }
+
+    .panel {
+      display: none;
+      background: #fff9fb;
+      border: 1.5px dashed #e5b3c4;
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      font-size: 15px;
+      line-height: 1.65;
+    }
+    .panel.show { display: block; animation: fadeIn 0.25s ease; }
+
+    .panel-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--pink-dark);
+      margin-bottom: 10px;
+    }
+
+    table.vocab-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+    }
+    table.vocab-table th, table.vocab-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid #f2d5df;
+      text-align: left;
+    }
+    table.vocab-table th {
+      background: #ffe9f0;
+      color: var(--pink-dark);
+      font-weight: 800;
+    }
+    .hv-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--pink-dark);
+      background: #fff0f4;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .footer-nav {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 10px;
+      gap: 10px;
+    }
+    .nav-step-btn {
+      border: none;
+      background: var(--pink-dark);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 11px 20px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .nav-step-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .nav-step-btn:hover:not(:disabled) { background: #b44668; }
+
+    .finish-screen {
+      display: none;
+      text-align: center;
+      padding: 40px 24px;
+      background: #fff9fb;
+      border: 1.5px solid var(--pink-border);
+      border-radius: 22px;
+      margin: 10px 0 18px;
+      animation: fadeIn 0.35s ease;
+    }
+    .finish-screen.show { display: block; }
+    .finish-icon { font-size: 60px; margin-bottom: 12px; }
+    .finish-title {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--pink-dark);
+      margin-bottom: 12px;
+    }
+    .finish-score {
+      display: inline-block;
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--ok-text);
+      background: var(--ok-bg);
+      border: 1.5px solid var(--ok-border);
+      padding: 8px 22px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    .finish-msg {
+      font-size: 16px;
+      color: var(--text-sub);
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+    .finish-btn {
+      border: none;
+      background: var(--pink-dark);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 13px 26px;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 6px 16px rgba(201, 86, 121, 0.25);
+    }
+    .finish-btn:hover { background: #b44668; transform: translateY(-1px); }
+    .hidden { display: none !important; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-header">
+      <div>
+        <div class="brand-title">🌸 Shinkanzen Master N2 Dokkai — 主張理解（長文）</div>
+        <div class="brand-sub">Phần 3.2: Hiểu chủ trương (Trường văn) • Luyện tập 57–61</div>
+      </div>
+      <div class="toolbar">
+        <button class="tool-btn" onclick="changeFont(-1)" title="Giảm cỡ chữ">A-</button>
+        <button class="tool-btn" onclick="changeFont(1)" title="Tăng cỡ chữ">A+</button>
+        <button class="tool-btn" onclick="resetCurrent()">Làm lại ↻</button>
+      </div>
+    </div>
+
+    <div class="nav-tabs" id="navTabs"></div>
+
+    <div id="lessonContent"></div>
+
+    <div id="finishScreen" class="finish-screen">
+      <div class="finish-icon">🎉🌸🏆🌸🎉</div>
+      <div class="finish-title">Chúc mừng bạn đã hoàn thành!</div>
+      <div class="finish-score" id="finalScoreText">Kết quả: 0 / 15 câu đúng</div>
+      <p class="finish-msg">
+        Bạn đã hoàn thành <strong>Luyện tập 57–61</strong> thuộc <strong>Phần 3.2: Hiểu chủ trương — Trường văn (主張理解・長文)</strong>.<br />
+        Tiếp tục vững bước sang <strong>Phần 3.3: Hiểu tổng hợp (統合理解)</strong> nhé! 🌸
+      </p>
+      <button class="finish-btn" onclick="restartAll()">Luyện tập lại từ đầu ↻</button>
+    </div>
+
+    <div class="footer-nav">
+      <button class="nav-step-btn" id="prevBtn" onclick="goStep(-1)">← Bài trước</button>
+      <button class="nav-step-btn" id="nextBtn" onclick="goStep(1)">Bài tiếp theo →</button>
+    </div>
+  </div>
+
+  <script>
+    const data = [
+  {
+    "id": 57,
+    "title": "練習57 (Luyện tập 57)",
+    "source": "五木寛之『生きるヒント ―自分の人生を愛するための12章―』角川書店",
+    "paragraphs": [
+      {
+        "jp": "物を買う、という行為は、この国ではなぜかあまり褒められない行為のようにうけとられています。〈浪費癖〉だとか〈衝動買い〉だとか〈無駄遣い〉だとか、そういう言葉に表現されるように、必要以外のものを買う人間はあまりかんばしい評判を得られません。しかし、以前から思っていることなのですが、物を買う、ということは、決してただお金を浪費し虚栄心を満足させるだけのことではないような気がするのです。",
+        "vi": "Hành vi mua sắm, chẳng hiểu sao ở đất nước này lại bị nhìn nhận như một hành vi không đáng được khen ngợi cho lắm. Như được thể hiện qua những từ như 'thói quen phung phí', 'mua sắm bốc đồng' hay 'tiêu xài lãng phí', những người mua những thứ không thực sự cần thiết thường không nhận được đánh giá tích cực. Tuy nhiên, có một điều tôi vẫn luôn nghĩ từ trước đến nay là việc mua sắm quyết chẳng phải chỉ là phung phí tiền bạc hay thỏa mãn tính hư vinh."
+      },
+      {
+        "jp": "何かいやなことがあって、むしゃくしゃした気分を抑えるためにショッピングをする人がいます。必要のないものにお金を遣うなんて愚かしい行為だと理性的な人は言うでしょうが、それでも人間の精神のバランスをとるために費用をかけたと思えば、<u>①それはそれでいいんじゃないでしょうか。</u>",
+        "vi": "Có những người gặp chuyện gì đó không vui nên đi mua sắm để kìm nén tâm trạng bực bội, khó chịu. Những người lý trí hẳn sẽ nói rằng tiêu tiền vào thứ không cần thiết là hành vi ngu ngốc, nhưng dẫu vậy nếu nghĩ rằng đó là chi phí bỏ ra để cân bằng tinh thần con người thì ① thế cũng được đấy chứ?"
+      },
+      {
+        "jp": "人間は大人になって死ぬまでの間、お金のことで苦労しながら生きてゆきます。生まれながらにして無限の富を与えられた人は別ですが、ほとんどの人はお金の苦労というものでエネルギーをすり減らすことになります。そんな中で一瞬ふっと、お金のほうが主役で、自分はそれによってふり回されているつまらない存在のように感じられることがあります。",
+        "vi": "Con người từ lúc trưởng thành cho đến khi qua đời luôn phải sống trong cảnh vất vả vì tiền bạc. Ngoại trừ những người bẩm sinh đã có khối tài sản vô hạn, hầu hết mọi người đều bị bào mòn năng lượng bởi nỗi lo cơm áo gạo tiền. Trong hoàn cảnh đó, có những khoảnh khắc thoáng qua ta cảm thấy dường như đồng tiền mới là nhân vật chính, còn bản thân chỉ là một kẻ tầm thường bị nó quay mòng mòng."
+      },
+      {
+        "jp": "お金のことで苦労し、血と汗を流している人ほど、どういうものか無駄遣いすることがあるのです。一見、逆のようですが、<u>②それ</u>はお金に対する人間性のささやかな反抗とでもいえるんじゃないでしょうか。お金を浪費する、やけっぱちになって紙屑のように遣う、そのことでもって、こちらのほうが主人なんだぞ、お金に使われてるんじゃないぞ、と心の中でうっぷんを晴らしているのかもしれません。お金に復讐することで人間性を回復しようとしているのです。",
+        "vi": "Những người càng vất vả, đổ mồ hôi sôi nước mắt vì tiền thì chẳng hiểu sao lại càng có lúc tiêu xài phung phí. Thoạt nhìn có vẻ ngược đời, nhưng ② điều đó chẳng phải có thể xem là một sự phản kháng nhỏ bé của nhân tính đối với đồng tiền hay sao? Phung phí tiền bạc, bất cần đời mà tiêu tiền như giấy vụn — bằng cách đó có lẽ họ đang giải tỏa nỗi uất ức trong lòng rằng 'Ta mới là chủ nhân đây này, ta không phải kẻ bị đồng tiền sai khiến đâu!'. Họ đang cố gắng khôi phục lại nhân tính bằng cách trả thù đồng tiền."
+      }
+    ],
+    "notes": [],
+    "questions": [
+      {
+        "q": "問1 ①それはそれでいいんじゃないでしょうかとあるが、どういうことか。",
+        "q_vi": "Câu 1: ① 'Thế cũng được đấy chứ?' có nghĩa là gì?",
+        "options": [
+          "ショッピングで必要なものを買ってもいい。",
+          "何かいやなことがあってもいい。",
+          "むしゃくしゃした気分を抑えなくてもいい。",
+          "必要のないものにお金を遣ってもいい。"
+        ],
+        "correctIndex": 3,
+        "explanation": "Ngay trước đó có câu: 'Những người lý trí hẳn sẽ nói rằng tiêu tiền vào thứ không cần thiết (<strong>必要のないものにお金を遣う</strong>) là hành vi ngu ngốc, nhưng dẫu vậy nếu nghĩ là chi phí để cân bằng tinh thần thì thế cũng được đấy chứ?' → Đáp án 4 đúng."
+      },
+      {
+        "q": "問2 ②それは何を指しているか。",
+        "q_vi": "Câu 2: ② 'Điều đó' chỉ điều gì?",
+        "options": [
+          "お金のことで苦労している人が、無駄遣いをすること",
+          "お金のことで苦労している人が、無駄遣いをしないこと",
+          "お金で苦労しないお金持ちが、無駄遣いをすること",
+          "お金で苦労しないお金持ちが、無駄遣いをしないこと"
+        ],
+        "correctIndex": 0,
+        "explanation": "Chỉ thị từ 「それ」 trỏ trực tiếp về câu đứng ngay trước nó: 「お金のことで苦労し、血と汗を流している人ほど、どういうものか無駄遣いすることがあるのです。」 → Đáp án 1 đúng."
+      },
+      {
+        "q": "問3 この文章で筆者が最も言いたいことは何か。",
+        "q_vi": "Câu 3: Điều tác giả muốn nói nhất trong bài văn này là gì?",
+        "options": [
+          "いやなことがあったら、買い物をして精神のバランスをとったほうがいい。",
+          "お金にふり回される人生にならないよう、お金の遣いすぎに注意すべきだ。",
+          "お金を浪費するのは、お金より自分のほうが主役だと言いたい気持ちがあるからだ。",
+          "お金を遣えば人間性が回復できるのだから、買い物にもっとエネルギーを注ぎたい。"
+        ],
+        "correctIndex": 2,
+        "explanation": "Đoạn cuối tổng kết lý do sâu xa của việc tiêu xài lãng phí: đó là để giải tỏa uất ức và khẳng định 'ta mới là chủ nhân chứ không phải bị đồng tiền điều khiển' (こちらのほうが主人なんだぞ、お金に使われてるんじゃないぞ) → Đáp án 3 đúng."
+      }
+    ],
+    "vocab": [
+      {
+        "word": "浪費癖",
+        "hira": "ろうひぐせ",
+        "hv": "LÃNG PHÍ PHÍCH",
+        "meaning": "thói quen tiêu xài phung phí"
+      },
+      {
+        "word": "衝動買い",
+        "hira": "しょうどうがい",
+        "hv": "XUNG ĐỘNG MÃI",
+        "meaning": "mua sắm bốc đồng"
+      },
+      {
+        "word": "虚栄心",
+        "hira": "きょえいしん",
+        "hv": "HƯ VINH TÂM",
+        "meaning": "tính hư vinh, sĩ diện hão"
+      },
+      {
+        "word": "愚かしい",
+        "hira": "おろかしい",
+        "hv": "NGU",
+        "meaning": "ngu ngốc"
+      },
+      {
+        "word": "すり減らす",
+        "hira": "すりへらす",
+        "hv": "GIẢM",
+        "meaning": "bào mòn, làm cạn kiệt"
+      },
+      {
+        "word": "ささやかな",
+        "hira": "ささやかな",
+        "hv": "",
+        "meaning": "nhỏ bé, khiêm tốn"
+      },
+      {
+        "word": "うっぷんを晴らす",
+        "hira": "うっぷんをはらす",
+        "hv": "UẤT PHẪN",
+        "meaning": "giải tỏa nỗi uất ức, bực dọc"
+      }
+    ]
+  },
+  {
+    "id": 58,
+    "title": "練習58 (Luyện tập 58)",
+    "source": "アーサー・ビナード『日々の非常口』新潮社",
+    "paragraphs": [
+      {
+        "jp": "小学二年生のとき、隣に住んでいたダッグという友だちが、親からバースデープレゼントに「ウォーキートーキー」をもらった。つまり「携帯用無線電話器」だ。警察官や兵隊が使用するものと形はそっくり。ただし子供用に安っぽくできていて、通じる範囲はせいぜい百五十メーター。<u>①それでも</u>近所で遊ぶには十分だった。",
+        "vi": "Hồi học lớp 2, cậu bạn tên Doug sống cạnh nhà tôi được bố mẹ tặng quà sinh nhật là một chiếc 'walkie-talkie', tức là 'máy bộ đàm cầm tay'. Hình dáng giống hệt loại cảnh sát hay bộ đội hay dùng. Chỉ có điều làm cho trẻ con nên trông hơi rẻ tiền, phạm vi bắt sóng tối đa chỉ chừng 150 mét. ① Dù vậy thì thế cũng đủ để chơi quanh xóm rồi."
+      },
+      {
+        "jp": "ダッグが裏庭の塀の裏へ回り、ぼくは家の前の道を渡って木笠に駆け込む。そしてだれにも見られなかったことを確認した上で、ボタンを押して交信開始――「ポプラの木まできた。そっちはどこ？ どうぞ」。",
+        "vi": "Doug vòng ra sau bức tường ở sân sau, còn tôi băng qua con đường trước nhà rồi lao vào dưới tán cây. Sau khi kiểm tra chắc chắn không ai nhìn thấy, tôi nhấn nút bắt đầu liên lạc: 'Tới gốc cây dương rồi. Bên đó đang ở đâu? Hết'."
+      },
+      {
+        "jp": "方々走りながら見えない相手と会話できるというのは、当時のぼくらにとって衝撃的だった。けれど、互いの現在地を確認したあと何を話すのか、中身の面では物足りなさ（注1）をいつも感じた。からかい合ったり、小学生なりの世間話をしたり、戦争ごっこにもあの無線をずいぶん使ったが、結局、互いの顔を見ながらしゃべったほうが楽しく、「コリンズおばさんの庭のスズカケの木で落ち合おう（注2）。どうぞ」と合流地点を決めて、スイッチをオフに。",
+        "vi": "Vừa chạy khắp nơi vừa có thể trò chuyện với người mình không nhìn thấy, đối với bọn tôi hồi đó thật sự gây chấn động. Thế nhưng, sau khi xác nhận vị trí hiện tại của nhau rồi thì không biết nói gì tiếp, tôi luôn cảm thấy thiếu hụt (chú 1) về mặt nội dung. Dù cũng hay trêu chọc nhau, tán gẫu kiểu học sinh tiểu học, hay dùng nó để chơi trò chiến tranh, nhưng rốt cuộc vẫn thấy nhìn mặt nhau mà nói chuyện vui hơn, nên bọn tôi lại hẹn 'Gặp nhau ở cây sung dâu vườn bà Collins nhé. Hết' rồi tắt công tắc."
+      },
+      {
+        "jp": "今、東京の街を歩いていると、携帯電話の会話の断片があちこちから聞こえてくる。仕事の段取りや、部下を叱る上司、恋人をふっているような話などなど。だが、むかしダッグと二人で散々（注3）やった現在地確認の類いが、圧倒的に多い。車内で、<u>②「いま電車」という言葉を何度耳にしたことか。</u>",
+        "vi": "Bây giờ, đi dạo trên phố Tokyo, tôi nghe thấy đủ mảnh vụn hội thoại điện thoại di động từ khắp nơi. Chuyện sắp xếp công việc, sếp mắng cấp dưới, chuyện kiểu đang chia tay người yêu... Nhưng nhiều nhất một cách áp đảo vẫn là kiểu xác nhận vị trí hiện tại mà ngày xưa tôi và Doug đã làm chán chê (chú 3). Ở trên tàu, ② chẳng biết tôi đã nghe cụm từ 'Đang trên tàu' bao nhiêu lần rồi."
+      },
+      {
+        "jp": "こっちは聞くつもりなんか毛頭ない（注4）のに、盗み聞きを強いられるというのが、気に障る（注5）主原因だろう。おまけに内容も、ほとんどが退屈なしろもので、少々興味をそそられるはずの別れ話さえ、ケータイで済まされてしまっていると、かなり殺風景（注6）だ。",
+        "vi": "Mình chẳng có chút ý định nào (chú 4) muốn nghe thế mà lại bị ép phải nghe lỏm, đó có lẽ là nguyên nhân chính khiến ta khó chịu (chú 5). Đã thế nội dung lại hầu hết toàn chuyện nhạt nhẽo, ngay cả chuyện chia tay vốn hơi gây tò mò một chút mà cũng giải quyết qua điện thoại thì thật quá khô khan, tẻ nhạt (chú 6)."
+      },
+      {
+        "jp": "ぼくはケータイを持たない。一種の食わず嫌いだが、在りし日のウォーキートーキーでだいたい、交信の限界が分かったのか。それに外を歩いているとき、電話に出たいとは思わない。歩きながら考えたいと思う。しかも、他人のケータイの会話に妨害されずに。",
+        "vi": "Tôi không dùng điện thoại di động. Tuy cũng là một kiểu 'chưa ăn đã chê', nhưng có lẽ nhờ chiếc bộ đàm ngày xưa mà tôi đã phần nào hiểu ra giới hạn của việc liên lạc kiểu đó. Hơn nữa khi đang đi ngoài đường, tôi không muốn phải nghe điện thoại. Tôi muốn vừa đi vừa suy nghĩ — mà lại không bị quấy rầy bởi những cuộc hội thoại điện thoại của người khác."
+      }
+    ],
+    "notes": [
+      "（注1）物足りなさ：何か足りないようで、不満に思うこと (cảm giác thiếu hụt, chưa thỏa mãn)",
+      "（注2）落ち合う：ある場所で一緒になる (gặp mặt tại một địa điểm)",
+      "（注3）散々：飽きてしまうぐらい何度も。よく (nhiều đến mức phát chán)",
+      "（注4）毛頭ない：全くない (hoàn toàn không)",
+      "（注5）気に障る：感情を害する。嫌な気持ちになる (chướng tai, khó chịu)",
+      "（注6）殺風景：あるべき雰囲気や感情が感じられなくて、興味が持てない (tẻ nhạt, khô khan)"
+    ],
+    "questions": [
+      {
+        "q": "問1 ①それでもとはどういうことか。",
+        "q_vi": "Câu 1: ① 'Dù vậy thì' có nghĩa là gì?",
+        "options": [
+          "ウォーキートーキーが自分のものでなくても",
+          "ウォーキートーキーの形が良くなくても",
+          "ウォーキートーキーで会話しなくても",
+          "ウォーキートーキーの機能が良くなくても"
+        ],
+        "correctIndex": 3,
+        "explanation": "Ngay trước ① có câu: 'Tuy được làm rẻ tiền cho trẻ con, phạm vi liên lạc tối đa chỉ 150 mét' (chức năng không tốt lắm). Dù vậy vẫn đủ chơi quanh xóm → Đáp án 4 đúng."
+      },
+      {
+        "q": "問2 ②「いま電車」という言葉を何度耳にしたことかとはどういうことか。",
+        "q_vi": "Câu 2: ② 'Chẳng biết tôi đã nghe cụm từ Đang trên tàu bao nhiêu lần rồi' có nghĩa là gì?",
+        "options": [
+          "他人が「いま電車（の中です）」と携帯電話に向かって言うのを、筆者は何度も聞いた。",
+          "筆者に携帯電話がかかってきて、「いま電車（の中ですか）」と何度も聞かれた。",
+          "筆者が携帯電話で相手に「いま電車（の中ですか）」と何度も聞いた。",
+          "「いま電車（の中です）」と言うダッグの声を、筆者は携帯電話で何度も聞いた。"
+        ],
+        "correctIndex": 0,
+        "explanation": "Tác giả đi trên tàu điện ở Tokyo và nhiều lần bị nghe lỏm người khác nói vào điện thoại di động 'Đang trên tàu' (kiểu xác nhận vị trí hiện tại) → Đáp án 1 đúng."
+      },
+      {
+        "q": "問3 筆者がこの文章で最も言いたいことは何か。",
+        "q_vi": "Câu 3: Điều tác giả muốn nói nhất trong bài văn này là gì?",
+        "options": [
+          "子供の頃ウォーキートーキーで遊んだことは、私にとっていい思い出だ。",
+          "今の携帯電話と子供の頃のウォーキートーキーは、使われ方が全く違う。",
+          "現代でも、ウォーキートーキーさえあれば、携帯電話がなくても構わない。",
+          "ウォーキートーキーで遊んだ経験から言っても、携帯電話は持つ気になれない。"
+        ],
+        "correctIndex": 3,
+        "explanation": "Đoạn cuối khẳng định rõ lập trường: 'Tôi không dùng điện thoại di động... có lẽ nhờ chiếc bộ đàm ngày xưa mà tôi đã hiểu ra giới hạn của kiểu liên lạc này' → Đáp án 4 đúng."
+      }
+    ],
+    "vocab": [
+      {
+        "word": "せいぜい",
+        "hira": "せいぜい",
+        "hv": "",
+        "meaning": "tối đa, cùng lắm là"
+      },
+      {
+        "word": "交信",
+        "hira": "こうしん",
+        "hv": "GIAO TÍN",
+        "meaning": "liên lạc, bắt sóng"
+      },
+      {
+        "word": "断片",
+        "hira": "だんぺん",
+        "hv": "ĐOẠN PHIẾN",
+        "meaning": "mảnh vụn, mẩu rời rạc"
+      },
+      {
+        "word": "食わず嫌い",
+        "hira": "くわずぎらい",
+        "hv": "THỰC HIỀM",
+        "meaning": "chưa ăn/thử đã chê, định kiến"
+      },
+      {
+        "word": "妨害される",
+        "hira": "ぼうがいされる",
+        "hv": "PHƯƠNG HẠI",
+        "meaning": "bị quấy rầy, cản trở"
+      }
+    ]
+  },
+  {
+    "id": 59,
+    "title": "練習59 (Luyện tập 59)",
+    "source": "河合隼雄『ココロの止まり木』朝日新聞社",
+    "paragraphs": [
+      {
+        "jp": "何ごとをするにも準備が必要である。高い山の登山などというと、山頂に立つのは、ほとんど一瞬といっていいほどだが、それに対する準備には、どのくらいの労力と期間がかかっているか、素人には想像もつかないほどである。（中略）",
+        "vi": "Làm bất cứ việc gì cũng cần sự chuẩn bị. Chẳng hạn như leo núi cao, thời khắc đứng trên đỉnh núi có thể nói chỉ như một cái chớp mắt, nhưng sự chuẩn bị cho nó tốn biết bao công sức và thời gian mà người ngoại đạo không thể tưởng tượng nổi. (lược)"
+      },
+      {
+        "jp": "このように、すべて「準備」が必要であることをだれでも知っているのだが、実に大切なことであるのに、あんがい「準備」なしで臨んで（注1）しまうことに「対話」ということがある、と私は思っている。",
+        "vi": "Như vậy ai cũng biết mọi việc đều cần 'chuẩn bị', nhưng tôi nghĩ có một việc vô cùng quan trọng mà chúng ta lại không ngờ hay bước vào (chú 1) mà chẳng hề 'chuẩn bị', đó chính là 'đối thoại'."
+      },
+      {
+        "jp": "その対話の成り行きが、その人の一生を左右する、とまではいかないにしても、一生、問題を引きずってゆくことになるのに、準備なしで覚悟もないままに臨んでしまうために、失敗をしてしまうのである。",
+        "vi": "Diễn biến của cuộc đối thoại đó dù không đến mức quyết định cả đời người, nhưng cũng khiến ta phải day dứt với vấn đề suốt đời; thế mà vì bước vào không chuẩn bị cũng chẳng có quyết tâm nên người ta mới thất bại."
+      },
+      {
+        "jp": "どうも、中学生の息子の様子がおかしい。落ち着きがないし、家族を避けるようにばかりしている。これはどうしても話し合いが必要だ。このようなとき、対話に臨むに際して、親はどれだけの準備をしているだろうか。このときの話し合いの結果には、その子の、あるいはその家族の将来がかかっているのだ。",
+        "vi": "Dạo này cậu con trai học cấp 2 có vẻ lạ lắm. Cứ bồn chồn, lại toàn né tránh gia đình. Chuyện này nhất định phải ngồi nói chuyện thôi. Những lúc như thế, khi bước vào đối thoại, cha mẹ đã chuẩn bị được bao nhiêu? Kết quả của cuộc trò chuyện lúc này gắn liền với tương lai của đứa trẻ, hay thậm chí cả gia đình."
+      },
+      {
+        "jp": "ではどのような準備が必要か。まず体調を整えることである。ちゃんと食事をし睡眠をとり、たとえ話が徹夜になろうと大丈夫という状態でなければならない。次に<u>①「心の準備」</u>である。実は、これができていない人が多いのである。",
+        "vi": "Vậy cần chuẩn bị những gì? Trước tiên là chuẩn bị thể lực thật tốt. Phải ăn uống ngủ nghỉ đàng hoàng, ở trạng thái dù có nói chuyện xuyên đêm cũng không sao. Tiếp theo là ① 'sự chuẩn bị tâm lý'. Thực ra rất nhiều người chưa làm được điều này."
+      },
+      {
+        "jp": "「心の準備」で最大のことは、徹底して相手の話を聴こうと覚悟することである。多くの親は、子どもと「対話」すると言いながら、まったく相互的な話し合いにならず、一方的に言い立てる（注2）場合が多いのだ。まず相手の言うことに耳を傾けて聴く。これはよほどの覚悟がないとできないし、何でも聴こうという心の広がりがないと駄目である。",
+        "vi": "Điều lớn nhất trong 'sự chuẩn bị tâm lý' là quyết tâm lắng nghe câu chuyện của đối phương một cách triệt để. Rất nhiều cha mẹ bảo là 'đối thoại' với con cái, nhưng hoàn toàn không thành cuộc trò chuyện hai chiều mà thường là một chiều áp đặt (chú 2). Trước tiên hãy lắng tai nghe đối phương nói. Điều này nếu không có quyết tâm lớn và một tấm lòng rộng mở sẵn sàng nghe mọi điều thì không thể làm được."
+      },
+      {
+        "jp": "親でも教師でも、「何でも自由に話しなさい」と言って話を聴こうとしたが、子どもが何も言ってくれない、という人がよくあるが、これはまさに「心の準備」不足である。",
+        "vi": "Cả cha mẹ lẫn thầy cô đều hay bảo 'Em/con cứ nói tự do hết đi', nhưng rốt cuộc đứa trẻ chẳng chịu nói gì — đó chính xác là do thiếu 'sự chuẩn bị tâm lý'."
+      },
+      {
+        "jp": "スポーツマンも、体調を整えて準備をしてゆくが、勝負のときは、大変な集中力とともに、リラックスしていないといけない。いわゆる「肩に力が入る」状態はよくない。すべてに緊張しているのは駄目である。",
+        "vi": "Vận động viên cũng chuẩn bị thể lực thật tốt, nhưng khi thi đấu, bên cạnh sự tập trung cao độ họ còn phải thư giãn. Trạng thái gọi là 'gồng mình/cứng nhắc' là không tốt. Căng thẳng ở mọi thứ thì không ổn."
+      },
+      {
+        "jp": "「何でも自由に」などと言いながら、大人のほうが自由でなくては話にならない。どんなことを話しても大丈夫というリラックスした心のあり方を大人が持っていないと、口で言うだけでは意味がない。<u>②相手の体を縛っておいて、「自由に動きなさい」と言うのと同じような「対話」</u>をしたがる大人が多いのだ。",
+        "vi": "Miệng thì nói 'cứ nói tự do đi', nhưng nếu chính người lớn không thoải mái/tự do thì chẳng giải quyết được gì. Nếu người lớn không có tâm thế thư giãn kiểu 'nói gì cũng không sao cả' thì chỉ nói suông bằng miệng chẳng có ý nghĩa gì. Có rất nhiều người lớn thích kiểu ② 'đối thoại giống như trói chặt cơ thể đối phương rồi bảo hãy cử động tự do đi'."
+      },
+      {
+        "jp": "心の準備をしての対話はエネルギーも時間もかかって、大変だ。しかし、一生の間に何度かは、家族の間にこのようなことが必要だ、と私は思っている。",
+        "vi": "Một cuộc đối thoại có chuẩn bị tâm lý tốn cả năng lượng lẫn thời gian nên rất vất vả. Thế nhưng, tôi nghĩ trong một đời người, giữa các thành viên gia đình vẫn cần một vài lần như thế."
+      }
+    ],
+    "notes": [
+      "（注1）臨む：ある場面・事態などに向かう (bước vào, đối diện với)",
+      "（注2）言い立てる：強くあれこれ言う (nói xối xả, áp đặt một chiều)"
+    ],
+    "questions": [
+      {
+        "q": "問1 ①「心の準備」をしないで対話をするとどんな結果になると筆者は言っているか。",
+        "q_vi": "Câu 1: Tác giả nói nếu không ① 'chuẩn bị tâm lý' khi đối thoại thì sẽ dẫn đến kết quả gì?",
+        "options": [
+          "子どもに落ち着きがなくなり、家族を避けて、意見を言わなくなる。",
+          "親が子どもの話を聴くことができず、話が一方的になる。",
+          "話し合いが長引き、お互いに疲れて問題が解決しなくなる。",
+          "親が子どもの将来を一方的に決めてしまいがちになる。"
+        ],
+        "correctIndex": 1,
+        "explanation": "Đoạn 6 chỉ rõ: 'Nhiều cha mẹ bảo là đối thoại nhưng hoàn toàn không thành trò chuyện hai chiều mà lại áp đặt một chiều (一方的に言い立てる)' → Đáp án 2 đúng."
+      },
+      {
+        "q": "問2 ②相手の体を縛っておいて、「自由に動きなさい」と言うのと同じような「対話」とあるが、どういうことか。",
+        "q_vi": "Câu 2: ② 'Đối thoại giống như trói chặt cơ thể đối phương rồi bảo hãy cử động tự do đi' có nghĩa là gì?",
+        "options": [
+          "「何でも自由に」と言いながら、相手を緊張させるような対話",
+          "「自由に話しなさい」と言って、親が子どもに何でも話させるような対話",
+          "「何でも自由に」と言いながら、相手が自由に言ったことには反対する対話",
+          "「自由に話しなさい」と言って、親が子どもを安心させるような対話"
+        ],
+        "correctIndex": 0,
+        "explanation": "Đoạn 8 & 9 giải thích: nếu người lớn căng thẳng, không có tâm thế thư giãn thoải mái (リラックスした心のあり方) thì dù có nói 'cứ nói tự do đi' cũng chỉ khiến đối phương căng thẳng/bị trói buộc → Đáp án 1 đúng."
+      },
+      {
+        "q": "問3 筆者がこの文章で最も言いたいことは何か。",
+        "q_vi": "Câu 3: Điều tác giả muốn nói nhất trong bài văn này là gì?",
+        "options": [
+          "親子が重要な対話をするときには、親が自分の気持ちを十分に話せるような準備をしなければならない。",
+          "親子は一生の間に一度か二度は、子どもや家族の将来について重要な対話をするべきである。",
+          "親子が大切な対話をするときには、それぞれが相手の話を徹底的に聴こうとする心の準備をするべきである。",
+          "親子が大切な対話をするとき、親は体調を整え、肩の力を抜き、子どもの話をよく聴く準備をしなければならない。"
+        ],
+        "correctIndex": 3,
+        "explanation": "Tổng hợp trọn vẹn các yếu tố tác giả yêu cầu ở <strong>người làm cha mẹ</strong>: chuẩn bị thể lực (体調を整え), thả lỏng/thư giãn (肩の力を抜き), và chuẩn bị tâm lý lắng nghe con (子どもの話をよく聴く準備) → Đáp án 4 đúng."
+      }
+    ],
+    "vocab": [
+      {
+        "word": "素人",
+        "hira": "しろうと",
+        "hv": "TỐ NHÂN",
+        "meaning": "người ngoại đạo, không chuyên"
+      },
+      {
+        "word": "成り行き",
+        "hira": "なりゆき",
+        "hv": "THÀNH HÀNH",
+        "meaning": "diễn biến, chiều hướng"
+      },
+      {
+        "word": "覚悟",
+        "hira": "かくご",
+        "hv": "GIÁC NGỘ",
+        "meaning": "sự quyết tâm, chuẩn bị tinh thần"
+      },
+      {
+        "word": "引きずる",
+        "hira": "ひきずる",
+        "hv": "DẪN",
+        "meaning": "kéo lê, day dứt mãi"
+      },
+      {
+        "word": "徹底して",
+        "hira": "てっていして",
+        "hv": "TRIỆT ĐỂ",
+        "meaning": "một cách triệt để"
+      },
+      {
+        "word": "肩に力が入る",
+        "hira": "かたにちからがはいる",
+        "hv": "KIÊN LỰC NHẬP",
+        "meaning": "căng thẳng, gồng mình, cứng nhắc"
+      }
+    ]
+  },
+  {
+    "id": 60,
+    "title": "練習60 (Luyện tập 60)",
+    "source": "長野まゆみ「あのころのデパート よそゆきと、おでかけ」『yom yom』2010年10月号",
+    "paragraphs": [
+      {
+        "jp": "関東のおもだった（注1）デパートの「大食堂」は、とっくに姿を消した。ある年齢以下の人にはなんのことかもわからないだろう。子どもと高齢者のいる家族づれが、和洋中（注2）のなかから好きなものをえらんで、ひとつのテーブルで一度に食事ができた場所のことだ。ファミリーレストランとのちがいは、サービスの質だろう（後者のほうがよい）。",
+        "vi": "Các 'phòng ăn lớn' (dai-shokudō) ở những trung tâm thương mại lớn (chú 1) vùng Kanto đã biến mất từ lâu rồi. Có lẽ những người dưới một độ tuổi nào đó chẳng biết đó là cái gì. Đó là nơi mà các gia đình có cả trẻ em lẫn người lớn tuổi có thể chọn món mình thích trong đủ loại đồ Nhật, Âu, Trung (chú 2) và cùng ăn một lúc tại một bàn. Điểm khác biệt với nhà hàng gia đình ngày nay có lẽ là chất lượng dịch vụ (nhà hàng gia đình tốt hơn)."
+      },
+      {
+        "jp": "大食堂では、注文するものや、その日の混雑具合によって、料理がはこばれてくる時間にばらつきがあり、ひと家族の注文したものが一度に出てくることはまずない。<u>①それ</u>もサービスのうちにふくまれる今日では、まともな飲食店であれば連れの注文したものがきわだって遅いということはまれだが、昭和も四十年代には、あたりはずれの差が大きく、ひとりが食べおわっても、ほかの人の料理がまだこない、ということがありえた。",
+        "vi": "Ở phòng ăn lớn, tùy món gọi và độ đông đúc hôm đó mà thời gian mang món ra rất chênh lệch, hầu như chẳng bao giờ đồ ăn của cả gia đình được bưng ra cùng một lúc. Ngày nay khi ① điều đó cũng được tính vào dịch vụ, ở những quán ăn tử tế thì chuyện món của người đi cùng ra chậm bất thường là rất hiếm; nhưng vào những năm Showa 40 thì sự chênh lệch hên xui rất lớn, có khi một người ăn xong rồi mà món của người kia vẫn chưa tới."
+      },
+      {
+        "jp": "大食堂のシステムは、見本をみて食べたいものを選んだら食券を買い、自分で席をさがしてテーブルにつく。ウエイトレスかウエイターを呼びとめ、半券を手渡せば注文したことになる。やがて料理をはこんできた人が、のこった半券を回収してゆく。これで完了だが、混雑時には注文したものとちがう料理がはこばれてきたり、あきらかにあとから席についたとなりのテーブルへ、自分が注文したのとおなじ料理が先にはこばれたり、などというサービスの基本にかかわる、混乱がたびたび生じた。",
+        "vi": "Hệ thống của phòng ăn lớn là xem mẫu rồi mua phiếu ăn, tự tìm chỗ ngồi, gọi nhân viên phục vụ đưa nửa phiếu coi như đã gọi món. Khi bưng món ra nhân viên thu lại nửa phiếu còn lại. Thế là xong, nhưng lúc đông khách lại thường xuyên xảy ra những lộn xộn chạm đến nền tảng cơ bản của dịch vụ như mang nhầm món, hay bàn bên cạnh rõ ràng vào sau lại được bưng món y hệt ra trước."
+      },
+      {
+        "jp": "席の案内係というのも機能しておらず、もうじき席を立ちそうな人の後ろで待ちかまえる（注3）、というふうだった（行列のマナーが今ほど浸透していない）。",
+        "vi": "Nhân viên hướng dẫn chỗ ngồi cũng không hoạt động hiệu quả, người ta cứ đứng sau lưng những người sắp đứng dậy để rình chờ (chú 3) (văn hóa xếp hàng thời đó chưa phổ biến như bây giờ)."
+      },
+      {
+        "jp": "大食堂が消えた要因として、「食のニーズ（注4）の多様化」などと云われもしたが、わたしはそれよりも、消費者が質のよいサービスをもとめるようになったからだと思う。大食堂という乱雑な形式では、それにこたえることは不可能だったのだ。（中略）",
+        "vi": "Người ta cũng hay nhắc đến nguyên nhân phòng ăn lớn biến mất là do 'sự đa dạng hóa nhu cầu ăn uống (chú 4)', nhưng tôi nghĩ hơn thế nữa, đó là vì người tiêu dùng đã bắt đầu đòi hỏi dịch vụ chất lượng tốt. Với mô hình lộn xộn như phòng ăn lớn thì không thể đáp ứng được điều đó. (lược)"
+      },
+      {
+        "jp": "こんな具合の日曜日の大食堂で、だれが楽しめるものか。まともなサービスが追いつかず、消えるべくして消えた大食堂というシステムを、郷愁（注5）だけでなつかしむ人がいるようだが、わたしはごめんこうむる（注6）。",
+        "vi": "Vào ngày Chủ nhật trong phòng ăn lớn kiểu như thế thì ai mà tận hưởng nổi chứ. Có vẻ vẫn có người chỉ vì hoài niệm (chú 5) mà tiếc nuối mô hình phòng ăn lớn — thứ vốn không theo kịp dịch vụ tử tế nên đáng bị biến mất — nhưng tôi thì xin kiếu (chú 6)."
+      },
+      {
+        "jp": "あんなざわざわがやがやしたところで（しかもお安くない）食べるくらいなら、セルフサービスのカフェのほうがよい、というのが現代だと思う。",
+        "vi": "Thay vì ăn ở một nơi ồn ào nhốn nháo như thế (lại còn chẳng rẻ chút nào), thì một quán cà phê tự phục vụ còn tốt hơn — tôi nghĩ đó chính là tinh thần của thời hiện đại."
+      }
+    ],
+    "notes": [
+      "（注1）おもだった：主な (chính, chủ yếu)",
+      "（注2）和洋中：和食、洋食、中華料理 (món Nhật, món Âu, món Trung)",
+      "（注3）待ちかまえる：用意して待っている (đứng rình/chờ sẵn)",
+      "（注4）ニーズ：必要。要求 (nhu cầu)",
+      "（注5）郷愁：過去のことについて「昔は良かった」となつかしく思う気持ち (nỗi hoài niệm quá khứ)",
+      "（注6）ごめんこうむる：嫌だと断る (từ chối thẳng, xin kiếu)"
+    ],
+    "questions": [
+      {
+        "q": "問1 ①それとは、何を指しているか。",
+        "q_vi": "Câu 1: ① 'Điều đó' chỉ điều gì?",
+        "options": [
+          "ひと家族の注文した料理が、同時に出てくること。",
+          "ひと家族の注文した料理が、同時ではなく別々に出てくること。",
+          "どんなに混雑していても、料理が早くはこばれてくること。",
+          "料理がはこばれてくるのが、早かったり遅かったりすること。"
+        ],
+        "correctIndex": 0,
+        "explanation": "Trong câu '<strong>それ</strong>もサービスのうちにふくまれる今日では、まともな飲食店であれば連れの注文したものがきわだって遅いということはまれだが', điều được xem là một phần của dịch vụ hiện đại là việc <strong>đồ ăn của cả gia đình được mang ra cùng một lúc</strong> → Đáp án 1 đúng."
+      },
+      {
+        "q": "問2 筆者の考える大食堂が消えた理由は何か。",
+        "q_vi": "Câu 2: Theo tác giả, lý do phòng ăn lớn biến mất là gì?",
+        "options": [
+          "料理の出し方やはこんでくる順番、席への案内などのサービスに問題があったから。",
+          "消費者が、子どもでも高齢者でも好きなものを食べられるようなサービスを望んだから。",
+          "消費者が、騒がしい場所でセルフサービスで食べるようなシステムを嫌がったから。",
+          "消費者は、どのような料理か目でみて確認してから注文したかったから。"
+        ],
+        "correctIndex": 0,
+        "explanation": "Tác giả khẳng định rõ ở đoạn 5: vì người tiêu dùng đòi hỏi dịch vụ tốt hơn, còn phòng ăn lớn có quá nhiều vấn đề trong khâu mang món, thứ tự phục vụ và hướng dẫn chỗ ngồi → Đáp án 1 đúng."
+      },
+      {
+        "q": "問3 この文章で筆者が最も言いたいことは何か。",
+        "q_vi": "Câu 3: Điều tác giả muốn nói nhất trong bài văn này là gì?",
+        "options": [
+          "もう一度、家族とともに、なつかしいデパートの大食堂で食事をしてみたい。",
+          "大食堂が消えたのはサービスの質が悪かったためで、なつかしむ気持ちにはなれない。",
+          "現代人は、騒がしい場所より静かな場所でゆっくり食べたいと考えている。",
+          "ファミリーレストランやセルフサービスのカフェが生まれたのは、大食堂のおかげだ。"
+        ],
+        "correctIndex": 1,
+        "explanation": "Tóm tắt trực tiếp đoạn 5 & 6: phòng ăn lớn biến mất là do dịch vụ kém nên tác giả không hề thấy hoài niệm/tiếc nuối (郷愁だけでなつかしむ人がいるようだが、わたしはごめんこうむる) → Đáp án 2 đúng."
+      }
+    ],
+    "vocab": [
+      {
+        "word": "とっくに",
+        "hira": "とっくに",
+        "hv": "",
+        "meaning": "từ lâu lắm rồi"
+      },
+      {
+        "word": "ばらつき",
+        "hira": "ばらつき",
+        "hv": "",
+        "meaning": "sự chênh lệch, không đồng đều"
+      },
+      {
+        "word": "食券",
+        "hira": "しょっけん",
+        "hv": "THỰC KHOÁN",
+        "meaning": "phiếu ăn"
+      },
+      {
+        "word": "回収する",
+        "hira": "かいしゅうする",
+        "hv": "HỒI THU",
+        "meaning": "thu hồi lại"
+      },
+      {
+        "word": "浸透する",
+        "hira": "しんとうする",
+        "hv": "THẤM THẤU",
+        "meaning": "thấm sâu, phổ biến rộng rãi"
+      },
+      {
+        "word": "乱雑な",
+        "hira": "らんざつな",
+        "hv": "LOẠN TẠP",
+        "meaning": "lộn xộn, hỗn tạp"
+      }
+    ]
+  },
+  {
+    "id": 61,
+    "title": "練習61 (Luyện tập 61)",
+    "source": "千住真理子「『自分の音』に追われて」『文藝春秋』平成22年11月号",
+    "paragraphs": [
+      {
+        "jp": "そのホテルの前でタクシーを降り、入口に一歩足を踏み入れたとたん、ハッとした。BGM（注1）がいつになくはっきりと耳に飛び込んで来た。クラシック音楽、しかもバイオリンの音であり、やけに聞きなれたその音色。かけられているBGMが「私のCDの音だ」と気がつくのに、さほど時間はかからなかった。",
+        "vi": "Vừa bước xuống taxi trước khách sạn và đặt chân vào lối vào, tôi giật mình. Nhạc nền BGM (chú 1) bất ngờ vang lên rõ mồn một bên tai. Nhạc cổ điển, lại còn là tiếng đàn violin với âm sắc vô cùng quen thuộc. Tôi không mất nhiều thời gian để nhận ra rằng nhạc nền đang bật chính là 'âm thanh từ CD của tôi'."
+      },
+      {
+        "jp": "しかも、そのCDはかなり昔に録音したものであり、私は、稚拙な（注2）過去の自分を突き付けられたような敗北感に襲われた（注3）。そもそも演奏家というのは、録音した自分の演奏は常に不満なものである。また、不満でなければ進歩はない。ましてや昔の録音となれば、前科（注4）を指摘された犯罪者の気分だ。きっと。",
+        "vi": "Hơn nữa, đĩa CD đó lại là bản tôi thu âm từ rất lâu rồi, khiến tôi có cảm giác thất bại (chú 3) như bị dí thẳng vào mặt phiên bản vụng về (chú 2) của quá khứ. Vốn dĩ người nghệ sĩ biểu diễn luôn thấy không hài lòng với bản thu âm của chính mình. Mà nếu không thấy bất mãn thì sẽ chẳng có tiến bộ. Huống chi lại là bản thu âm từ ngày xưa, cảm giác hệt như tên tội phạm bị chỉ mặt đọc tiền án (chú 4) vậy."
+      },
+      {
+        "jp": "はじめは自分の演奏に似ているなあと思いつつ、聴きすすむにつれ、その思いは確信（注5）へと変わった。気がつくと、地方のホテルの気のいい従業員が皆、満面の笑みを浮かべて（注6）私の顔を見ている。「そうですよ。これはあなたのCDですよ」と言わんばかりの笑顔が、私には重たい。サービスのつもりなのだろうが、<u>①リラックス出来ない</u>ことこの上ない。",
+        "vi": "Ban đầu tôi nghĩ sao giống tiếng đàn mình thế, càng nghe càng thấy chắc chắn (chú 5). Bất giác nhìn quanh, thấy các nhân viên tốt bụng của khách sạn địa phương ai nấy đều nở nụ cười rạng rỡ (chú 6) nhìn tôi. Nụ cười như thể muốn nói 'Đúng rồi đấy, đây là CD của cô đấy ạ' khiến tôi thấy nặng nề. Chắc họ định làm thế như một dịch vụ chu đáo, nhưng với tôi thì ① không thể nào thư giãn nổi."
+      },
+      {
+        "jp": "クラシック音楽が流れているだけでも、私たち音楽家は瞬時に聴覚が緊張するのだ。それが同業種の楽器だったら尚更、思考回路までが仕事モードに切り替わり、それまで楽しく会話していた人との話も耳に入らなくなる。耳はBGMを傾聴し（注7）、感性は研ぎ澄まされ、それが例えばレストランでワインを飲んでほろ酔い気分（注8）になってるときであれば、酔いは一瞬で醒める。（中略）",
+        "vi": "Chỉ riêng việc nhạc cổ điển vang lên thôi đã đủ khiến thính giác của nhạc sĩ chúng tôi căng lên ngay lập tức. Nếu lại đúng là nhạc cụ cùng chuyên môn thì càng hơn thế nữa, ngay cả mạch suy nghĩ cũng chuyển sang chế độ làm việc, khiến ta chẳng nghe lọt tai câu chuyện của người đang trò chuyện vui vẻ cùng mình. Đôi tai dỏng lên lắng nghe BGM (chú 7), cảm quan trở nên sắc bén, và ví dụ nếu đang uống rượu vang ngà ngà say (chú 8) trong nhà hàng thì cơn say sẽ tỉnh ngay lập tức. (lược)"
+      },
+      {
+        "jp": "部屋に入っても、全館であの音が鳴っていると思うと落ち着かない。私が売店やフロントに用事があって出ていくたびに、待ち構えていた「満面の笑み」が私を追い込む。布団を被って寝てしまおうとしても、どこからか「自分の音」が聞こえてくるような気がして、もうノイローゼ状態である。",
+        "vi": "Vào phòng rồi nhưng cứ nghĩ khắp khách sạn đang phát bản nhạc đó là tôi không thể yên lòng. Mỗi lần tôi ra quầy hàng hay lễ tân có việc, những 'nụ cười rạng rỡ' đã chờ sẵn lại càng dồn ép tôi. Kể cả có trùm chăn định đi ngủ nhưng cứ có cảm giác đâu đó lại vọng về 'tiếng đàn của mình', khiến tôi muốn phát điên luôn."
+      },
+      {
+        "jp": "翌日、すっかり疲れ果てた私は、予定のフライトを早め、朝一番の便で帰ることにした。チェックアウトの時も、なんだか一層音量が上がったように感じられるBGMと、従業員のこれ以上ない満面の笑顔とが私を見送ってくれたことは言うまでもない。",
+        "vi": "Hôm sau, mệt mỏi rã rời, tôi đổi chuyến bay sớm hơn và bắt chuyến đầu tiên buổi sáng để về. Khỏi phải nói, lúc trả phòng, tiếng BGM dường như còn vặn to hơn cùng với nụ cười rạng rỡ hết cỡ của nhân viên vẫn tiễn tôi ra cửa."
+      },
+      {
+        "jp": "いやはや、過剰なサービスは客を苦しめる。良いホテルは適度な距離感を心得ている。その距離感こそが良い人間関係を作り出す。それはホテルだけの話ではないとつくづく感じた。",
+        "vi": "Ôi chao, dịch vụ thái quá lại làm khổ khách hàng. Một khách sạn tốt là nơi biết giữ một khoảng cách vừa phải. Chính khoảng cách đó mới tạo nên mối quan hệ tốt đẹp giữa người với người. Tôi thấm thía rằng điều đó không chỉ đúng với mỗi khách sạn."
+      }
+    ],
+    "notes": [
+      "（注1）BGM：ホテルや喫茶店などで流す音楽 (nhạc nền)",
+      "（注2）稚拙だ：経験が足りず、下手だ (vụng về, non nớt)",
+      "（注3）敗北感に襲われる：「負けた。だめだ」という気持ちになる (cảm giác thất bại)",
+      "（注4）前科：以前に犯した犯罪 (tiền án)",
+      "（注5）確信：「絶対にそうだ」と信じて疑わない気持ち (sự tin chắc)",
+      "（注6）満面の笑みを浮かべる：顔全体で、にっこりと笑うこと (cười rạng rỡ đầy mặt)",
+      "（注7）傾聴する：熱心に聞く (chăm chú lắng nghe)",
+      "（注8）ほろ酔い気分：少しお酒に酔って気持ちがいいこと (cảm giác ngà ngà say)"
+    ],
+    "questions": [
+      {
+        "q": "問1 筆者の職業は何か。",
+        "q_vi": "Câu 1: Nghề nghiệp của tác giả là gì?",
+        "options": [
+          "バイオリンの演奏家",
+          "ホテルのBGMの演奏者",
+          "音楽を録音する技術者",
+          "クラシック音楽演奏の批評家"
+        ],
+        "correctIndex": 0,
+        "explanation": "Đoạn 1 & 2 cho biết nhạc nền là tiếng đàn violin từ CD của chính tác giả, và tác giả tự nhận mình là nghệ sĩ biểu diễn (演奏家) → Đáp án 1 đúng."
+      },
+      {
+        "q": "問2 ①リラックス出来ないのは、なぜか。",
+        "q_vi": "Câu 2: Tại sao tác giả ① không thể thư giãn nổi?",
+        "options": [
+          "ホテルの従業員に笑われているから。",
+          "聴きたくないCDの音を聴かされてしまうから。",
+          "ホテルの人がみんな「あなたのCDですよ」と言うから。",
+          "私も笑っていなくてはいけないという気持ちになるから。"
+        ],
+        "correctIndex": 1,
+        "explanation": "Tác giả vốn luôn bất mãn với bản thu âm cũ của mình nên bị nghe lại nó khiến đầu óc căng thẳng, nặng nề, như bị ép phải đối diện quá khứ vụng về → Đáp án 2 đúng."
+      },
+      {
+        "q": "問3 この文章で筆者が最も言いたいことは何か。",
+        "q_vi": "Câu 3: Điều tác giả muốn nói nhất trong bài văn này là gì?",
+        "options": [
+          "遠すぎず近すぎず、ちょうどいい距離の場所に泊まったほうがリラックスできる。",
+          "従業員が満面の笑みを浮かべ、いい音楽が聞こえてくるのが良いホテルである。",
+          "過去の自分の演奏を使ったホテルのサービスによって、自分の進歩に気づいた。",
+          "相手を疲れさせない適度な距離感があってこそ、良い人間関係が生まれる。"
+        ],
+        "correctIndex": 3,
+        "explanation": "Câu chốt ở cuối đoạn 7: 'Dịch vụ thái quá làm khổ khách hàng. Chính khoảng cách vừa phải (適度な距離感) mới tạo nên mối quan hệ tốt đẹp giữa người với người' → Đáp án 4 đúng."
+      }
+    ],
+    "vocab": [
+      {
+        "word": "突き付けられる",
+        "hira": "つきつけられる",
+        "hv": "ĐỘT PHÓ",
+        "meaning": "bị dí thẳng vào mặt"
+      },
+      {
+        "word": "ましてや",
+        "hira": "ましてや",
+        "hv": "",
+        "meaning": "huống chi là"
+      },
+      {
+        "word": "瞬時に",
+        "hira": "しゅんじに",
+        "hv": "THUẤN THỜI",
+        "meaning": "ngay lập tức, trong tích tắc"
+      },
+      {
+        "word": "研ぎ澄まされる",
+        "hira": "とぎすまされる",
+        "hv": "NGHIÊN TRỪNG",
+        "meaning": "trở nên sắc bén, tinh tế"
+      },
+      {
+        "word": "過剰な",
+        "hira": "かじょうな",
+        "hv": "QUÁ THẶNG",
+        "meaning": "thái quá, quá mức"
+      },
+      {
+        "word": "つくづく",
+        "hira": "つくづく",
+        "hv": "",
+        "meaning": "thấm thía, sâu sắc"
+      }
+    ]
+  }
+];
+    let currentIdx = 0;
+    let fontSize = 18;
+    let showTrans = false;
+    let showExp = false;
+    let showVocab = false;
+    let selectedMap = {};
+    let isFinished = false;
+
+    function createPetals() {
+      for (let i = 0; i < 16; i++) {
+        const p = document.createElement('div');
+        p.className = 'petal';
+        const s = Math.random() * 10 + 8;
+        p.style.width = s + 'px';
+        p.style.height = (s * 0.72) + 'px';
+        p.style.left = Math.random() * 100 + 'vw';
+        p.style.animationDuration = (Math.random() * 8 + 8) + 's';
+        p.style.animationDelay = (Math.random() * 8) + 's';
+        document.body.appendChild(p);
+      }
+    }
+
+    function changeFont(delta) {
+      fontSize = Math.max(15, Math.min(26, fontSize + delta));
+      document.documentElement.style.setProperty('--reading-size', fontSize + 'px');
+    }
+
+    function selectExercise(idx) {
+      isFinished = false;
+      currentIdx = idx;
+      showTrans = false;
+      showExp = false;
+      showVocab = false;
+      render();
+    }
+
+    function goStep(dir) {
+      if (isFinished && dir === -1) {
+        selectExercise(data.length - 1);
+        return;
+      }
+      const next = currentIdx + dir;
+      if (next >= 0 && next < data.length) {
+        selectExercise(next);
+      } else if (next === data.length && dir === 1) {
+        showFinishScreen();
+      }
+    }
+
+    function showFinishScreen() {
+      isFinished = true;
+      let totalQ = 0;
+      let correctCount = 0;
+      data.forEach((p, pIdx) => {
+        p.questions.forEach((q, qIdx) => {
+          totalQ++;
+          const key = `${pIdx}-${qIdx}`;
+          if (selectedMap[key] === q.correctIndex) correctCount++;
+        });
+      });
+      const percent = Math.round((correctCount / totalQ) * 100);
+      document.getElementById('finalScoreText').textContent = `Kết quả: ${correctCount} / ${totalQ} câu đúng (${percent}%)`;
+      document.getElementById('lessonContent').classList.add('hidden');
+      document.getElementById('finishScreen').classList.add('show');
+      document.getElementById('prevBtn').disabled = false;
+      document.getElementById('prevBtn').textContent = '← Xem lại bài cuối';
+      document.getElementById('nextBtn').style.display = 'none';
+      renderTabs();
+    }
+
+    function restartAll() {
+      selectedMap = {};
+      selectExercise(0);
+    }
+
+    function resetCurrent() {
+      const p = data[currentIdx];
+      p.questions.forEach((_, qIdx) => {
+        delete selectedMap[`${currentIdx}-${qIdx}`];
+      });
+      showTrans = false;
+      showExp = false;
+      showVocab = false;
+      render();
+    }
+
+    function pickOption(qIdx, optIdx) {
+      selectedMap[`${currentIdx}-${qIdx}`] = optIdx;
+      render();
+    }
+
+    function togglePanel(type) {
+      if (type === 'trans') showTrans = !showTrans;
+      if (type === 'exp') showExp = !showExp;
+      if (type === 'vocab') showVocab = !showVocab;
+      render();
+    }
+
+    function renderTabs() {
+      const nav = document.getElementById('navTabs');
+      nav.innerHTML = data.map((item, idx) => `
+        <button class="tab-btn ${(!isFinished && idx === currentIdx) ? 'active' : ''}" onclick="selectExercise(${idx})">
+          ${item.title}
+        </button>
+      `).join('');
+    }
+
+    function render() {
+      renderTabs();
+      const item = data[currentIdx];
+
+      const paragraphsHtml = item.paragraphs.map(p => `
+        <div class="paragraph-block">
+          <div class="jp-text">${p.jp}</div>
+          <div class="vi-trans ${showTrans ? 'show' : ''}"><strong>Dịch:</strong> ${p.vi}</div>
+        </div>
+      `).join('');
+
+      const notesHtml = item.notes && item.notes.length
+        ? `<div class="notes-box">${item.notes.map(n => `<div>${n}</div>`).join('')}</div>`
+        : '';
+
+      const questionsHtml = item.questions.map((qObj, qIdx) => {
+        const key = `${currentIdx}-${qIdx}`;
+        const chosen = selectedMap[key];
+        const answered = chosen !== undefined;
+
+        const optsHtml = qObj.options.map((opt, optIdx) => {
+          let cls = 'opt-btn';
+          if (answered) {
+            if (optIdx === qObj.correctIndex) cls += ' correct';
+            else if (optIdx === chosen) cls += ' wrong';
+          }
+          return `
+            <button class="${cls}" ${answered ? 'disabled' : ''} onclick="pickOption(${qIdx}, ${optIdx})">
+              <span class="opt-num">${optIdx + 1}</span>
+              <span>${opt}</span>
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <div class="question-card">
+            <div class="q-title">${qObj.q}</div>
+            <div class="q-vi ${showTrans ? 'show' : ''}">${qObj.q_vi}</div>
+            <div class="options-grid">${optsHtml}</div>
+            <div class="q-exp-box ${showExp ? 'show' : ''}">
+              <strong>💡 Giải thích (Đáp án ${qObj.correctIndex + 1}):</strong> ${qObj.explanation}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const vocabRows = item.vocab.map(v => `
+        <tr>
+          <td><strong>${v.word}</strong></td>
+          <td>${v.hira}</td>
+          <td>${v.hv ? `<span class="hv-tag">${v.hv}</span>` : '—'}</td>
+          <td>${v.meaning}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('lessonContent').innerHTML = `
+        <div class="passage-card">
+          <div class="passage-meta">
+            <span class="badge">[主張理解・長文] • ${item.title}</span>
+            <span class="source-text">${item.source}</span>
+          </div>
+          ${paragraphsHtml}
+          ${notesHtml}
+        </div>
+
+        <div class="action-row">
+          <button class="toggle-btn ${showTrans ? 'active' : ''}" onclick="togglePanel('trans')">
+            🇻🇳 ${showTrans ? 'Ẩn dịch tiếng Việt' : 'Hiện dịch tiếng Việt'}
+          </button>
+          <button class="toggle-btn ${showExp ? 'active' : ''}" onclick="togglePanel('exp')">
+            💡 ${showExp ? 'Ẩn giải thích đáp án' : 'Xem giải thích đáp án'}
+          </button>
+          <button class="toggle-btn ${showVocab ? 'active' : ''}" onclick="togglePanel('vocab')">
+            📚 ${showVocab ? 'Ẩn từ vựng mới' : 'Tra từ vựng mới'}
+          </button>
+        </div>
+
+        ${questionsHtml}
+
+        <div class="panel ${showVocab ? 'show' : ''}">
+          <div class="panel-title">📚 Từ vựng mới cần lưu ý</div>
+          <table class="vocab-table">
+            <thead>
+              <tr>
+                <th>Từ vựng</th>
+                <th>Cách đọc</th>
+                <th>Hán Việt</th>
+                <th>Nghĩa tiếng Việt</th>
+              </tr>
+            </thead>
+            <tbody>${vocabRows}</tbody>
+          </table>
+        </div>
+      `;
+
+      document.getElementById('lessonContent').classList.remove('hidden');
+      document.getElementById('finishScreen').classList.remove('show');
+      document.getElementById('prevBtn').disabled = currentIdx === 0;
+      document.getElementById('prevBtn').textContent = '← Bài trước';
+      const nextBtn = document.getElementById('nextBtn');
+      nextBtn.style.display = 'inline-block';
+      nextBtn.disabled = false;
+      nextBtn.textContent = currentIdx === data.length - 1 ? 'Hoàn thành & xem kết quả 🎉' : 'Bài tiếp theo →';
+    }
+
+    createPetals();
+    render();
+  </script>
+</body>
+</html>
